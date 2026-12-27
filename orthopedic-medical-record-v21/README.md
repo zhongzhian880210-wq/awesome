@@ -5,8 +5,8 @@
 ## 当前版本范围
 - 五类病种模板：膝关节退行性病变、股骨颈骨折、股骨粗隆间骨折、股骨头坏死、肋骨骨折。
 - 入院记录、首次病程、日常病程、出院记录草稿。
-- 音频转写由 OpenAI Audio Transcriptions API 完成；病历整理使用 OpenAI Responses API。
-- 不保存患者资料到数据库；本演示服务仅在请求处理中暂存上传文件。
+- 音频转写使用 OpenAI Audio Transcriptions API（默认模型 gpt-transcribe）；病历整理使用 OpenAI Responses API（默认模型 gpt-6.3-astra）。
+- 不保存患者资料到数据库；演示服务仅在请求处理中暂存上传文件。
 - 导出 DOCX。
 
 ## 本地运行
@@ -26,8 +26,8 @@ uvicorn app.main:app --host 0.0.0.0 --port 8000
 
 ## 环境变量
 - OPENAI_API_KEY：服务端密钥，严禁写入前端或 APK。
-- OPENAI_MODEL：Responses API 模型，默认 gpt-6-luna；按账号可用模型调整。
-- OPENAI_TRANSCRIBE_MODEL：语音转写模型，默认 gpt-4o-mini-transcribe。
+- OPENAI_MODEL：Responses API 模型，默认 gpt-6.3-astra；按项目账号实际可用模型调整。
+- OPENAI_TRANSCRIBE_MODEL：文件语音转写模型，默认 gpt-transcribe。
 
 ## API
 - GET /api/health
