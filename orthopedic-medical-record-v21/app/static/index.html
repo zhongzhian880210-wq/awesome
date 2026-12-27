@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#173b35">
+  <title>骨科智能语音病历系统 V2.1</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<header><div class="brand">骨科智能语音病历系统 <small>V2.1 演示原型</small></div></header>
+<main>
+  <div class="notice">仅用于研发测试。请勿录入未获授权的真实患者身份信息；AI 生成内容必须由医生审核。</div>
+  <section class="panel">
+    <h2>一、选择病历模板</h2>
+    <label>病种<select id="disease">
+      <option>膝关节退行性病变</option><option>股骨颈骨折</option><option>股骨粗隆间骨折</option><option>股骨头坏死</option><option>肋骨骨折</option>
+    </select></label>
+    <label>病历类型<select id="noteType">
+      <option>入院记录</option><option>首次病程记录</option><option>日常病程记录</option><option>出院记录草稿</option>
+    </select></label>
+    <h2>二、查房语音</h2>
+    <div class="actions"><button id="recordBtn" class="primary">开始录音</button><button id="stopBtn" disabled>结束录音</button><span id="recordState">尚未录音</span></div>
+    <p class="hint">录音需在 HTTPS 或 localhost 环境使用。也可直接上传录音文件。</p>
+    <input id="audioFile" type="file" accept="audio/*">
+    <button id="transcribeBtn">上传并转写</button>
+    <label>语音转写（请医生先核对、修正）<textarea id="transcript" rows="7" placeholder="转写文本将在这里显示，也可直接粘贴医生口述内容……"></textarea></label>
+    <h2>三、补充病历资料</h2>
+    <label>患者基础信息（只填写必要且已核实内容）<textarea id="patient" rows="2" placeholder="例如：年龄、性别、住院号（测试时请用虚构资料）"></textarea></label>
+    <label>专科查体 / 体格检查<textarea id="exam" rows="3" placeholder="未检查或未提供的内容不要推测"></textarea></label>
+    <label>辅助检查 / 影像 / 检验<textarea id="tests" rows="3"></textarea></label>
+    <label>已实施治疗（计划请明确写“拟行”）<textarea id="treatment" rows="3"></textarea></label>
+    <button id="generateBtn" class="primary wide">生成病历草稿</button>
+  </section>
+  <section class="panel">
+    <h2>四、医生审核与编辑</h2>
+    <div id="status" class="hint">等待生成病历。</div>
+    <textarea id="draft" rows="18" placeholder="AI 草稿会显示在这里，医生可直接编辑……"></textarea>
+    <div class="actions"><button id="exportBtn" class="primary">导出 Word</button><button id="clearBtn">清空本页</button></div>
+    <div class="notice subtle">导出文件仍为草稿。请逐项核对患者身份、病史、侧别、查体、影像、诊断、治疗及时间信息。</div>
+  </section>
+</main>
+<footer>骨科智能语音病历系统 · 非正式电子病历系统</footer>
+<script src="/static/app.js"></script>
+</body></html>
