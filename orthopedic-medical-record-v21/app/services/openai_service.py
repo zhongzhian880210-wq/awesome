@@ -9,17 +9,17 @@ def _client() -> OpenAI:
     return OpenAI(api_key=key)
 
 def transcribe_audio(file_obj, filename: str) -> str:
-    model = os.getenv("OPENAI_TRANSCRIBE_MODEL", "gpt-4o-mini-transcribe")
+    # OpenAI 官方当前文件转写推荐模型为 gpt-transcribe。
+    model = os.getenv("OPENAI_TRANSCRIBE_MODEL", "gpt-transcribe")
     result = _client().audio.transcriptions.create(
         model=model,
         file=(filename, file_obj),
-        language="zh",
         response_format="text",
     )
     return str(result).strip()
 
 def generate_note(data: dict) -> str:
-    model = os.getenv("OPENAI_MODEL", "gpt-6-luna")
+    model = os.getenv("OPENAI_MODEL", "gpt-6.3-astra")
     response = _client().responses.create(
         model=model,
         instructions=SYSTEM_PROMPT,
